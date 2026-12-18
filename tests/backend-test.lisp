@@ -20,7 +20,10 @@
                    :agent (ag-ui-protocol:make-ag-ui-agent)))
          (app (ag-ui-protocol:serve-ag-ui backend :path "/"))
          (headers (let ((h (make-hash-table :test 'equal)))
-                    (setf (gethash "accept" h) "application/vnd.ag-ui.event+proto")
+                    (setf (gethash "accept" h) "application/vnd.ag-ui.event+proto"
+                          ;; what an HTTP client sends (ag-ui-protocol 0.6.0 guard)
+                          (gethash "host" h) "127.0.0.1"
+                          (gethash "content-type" h) "application/json")
                     h))
          (body (ag-ui-protocol:encode-json
                 (ag-ui-protocol:encode-run-agent-input
@@ -32,6 +35,7 @@
                app (list :request-method :post
                          :path-info "/"
                          :headers headers
+                         :content-type "application/json"
                          :raw-body body)))
          (events (ag-ui-protocol:decode-ag-ui-framed (first (third res)))))
     (ok (= 200 (first res)))
@@ -43,7 +47,9 @@
                    :agent (ag-ui-protocol:make-ag-ui-agent)))
          (app (ag-ui-protocol:serve-ag-ui backend :path "/"))
          (headers (let ((h (make-hash-table :test 'equal)))
-                    (setf (gethash "accept" h) "application/vnd.ag-ui.event+oneof")
+                    (setf (gethash "accept" h) "application/vnd.ag-ui.event+oneof"
+                          (gethash "host" h) "127.0.0.1"
+                          (gethash "content-type" h) "application/json")
                     h))
          (body (ag-ui-protocol:encode-json
                 (ag-ui-protocol:encode-run-agent-input
@@ -55,6 +61,7 @@
                app (list :request-method :post
                          :path-info "/"
                          :headers headers
+                         :content-type "application/json"
                          :raw-body body)))
          (events (ag-ui-protocol:decode-ag-ui-framed-oneof (first (third res)))))
     (ok (= 200 (first res)))

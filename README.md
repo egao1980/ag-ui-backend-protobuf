@@ -22,6 +22,10 @@ frames (not a princ'd body list).
  :path "/")
 ```
 
+Needs ag-ui-protocol 0.6.0: the app refuses a foreign or missing Host / Origin (403),
+a non-JSON POST (415) and a big body (413). In-process callers of
+`invoke-ag-ui-app` send `host` and `content-type` headers like an HTTP client.
+
 Tracks [cl-stack#187](https://github.com/egao1980/cl-stack/issues/187).
 
 ## License
