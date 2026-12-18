@@ -1,9 +1,9 @@
 (defsystem "ag-ui-backend-protobuf"
-  :version "0.4.0"
+  :version "0.4.1"
   :description "WKT + official Event oneof protobuf backend for ag-ui-protocol"
   :author "Nikolai Matiushev"
   :license "MIT"
-  :depends-on ((:version "ag-ui-protocol" "0.4.0")
+  :depends-on ((:version "ag-ui-protocol" "0.6.0")
                "ag-ui-protocol/proto"
                (:version "protobuf-protocol" "0.2.0")
                (:version "protobuf-backend-cl-protobufs" "0.2.0")
